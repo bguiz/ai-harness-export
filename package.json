@@ -1,0 +1,34 @@
+{
+  "name": "ai-chat-export",
+  "version": "0.0.0",
+  "description": "Creates a condensed copy of a prior chat with Claude Code for the current project",
+  "keywords": [
+    "claude",
+    "code",
+    "dev",
+    "tool",
+    "context",
+    "window"
+  ],
+  "homepage": "https://github.com/bguiz/prev-chat-export#readme",
+  "bugs": {
+    "url": "https://github.com/bguiz/prev-chat-export/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bguiz/prev-chat-export.git"
+  },
+  "license": "GPL-3.0",
+  "author": "bguiz",
+  "type": "module",
+  "main": "cli.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": {
+    "ai-chat-export": "cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
