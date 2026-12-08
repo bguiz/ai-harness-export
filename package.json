@@ -1,34 +1,51 @@
 {
   "name": "ai-chat-export",
   "version": "0.0.0",
-  "description": "Creates a condensed copy of a prior chat with Claude Code for the current project",
+  "description": "Exports prior AI coding chats for the current project as plain, message-only text files (Claude Code today), offline and without LLM calls",
   "keywords": [
     "claude",
-    "code",
-    "dev",
-    "tool",
+    "claude-code",
+    "ai",
+    "chat",
+    "export",
+    "handoff",
     "context",
-    "window"
+    "window",
+    "coding-agent"
   ],
-  "homepage": "https://github.com/bguiz/prev-chat-export#readme",
+  "homepage": "https://github.com/bguiz/ai-chat-export#readme",
   "bugs": {
-    "url": "https://github.com/bguiz/prev-chat-export/issues"
+    "url": "https://github.com/bguiz/ai-chat-export/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bguiz/prev-chat-export.git"
+    "url": "git+https://github.com/bguiz/ai-chat-export.git"
   },
   "license": "GPL-3.0",
   "author": "bguiz",
   "type": "module",
   "main": "cli.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
   "bin": {
     "ai-chat-export": "cli.js"
   },
+  "files": [
+    "cli.js",
+    "src",
+    "scripts/census.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "census": "node scripts/census.js",
+    "prepublishOnly": "npm test"
+  },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12.0"
+  },
+  "dependencies": {
+    "@clack/prompts": "1.9.0"
+  },
+  "devDependencies": {
+    "vitest": "4.1.12"
   }
 }

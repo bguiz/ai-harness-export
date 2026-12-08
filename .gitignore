@@ -1,1 +1,5 @@
 /node_modules/
+
+# Local real-data tests: generated per contributor from their own chats, never committed.
+test/real/
+.ai-chat/
