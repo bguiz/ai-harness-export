@@ -8,7 +8,7 @@ import { join } from 'node:path';
  * @returns {Promise<{ home: string, projectDir: string, cleanup: () => Promise<void> }>}
  */
 export async function makeFixtureHome() {
-  const root = await mkdtemp(join(tmpdir(), 'ai-chat-export-'));
+  const root = await mkdtemp(join(tmpdir(), 'ai-harness-export-'));
   const home = join(root, 'home');
   const projectDir = join(root, 'project');
   await mkdir(home, { recursive: true });

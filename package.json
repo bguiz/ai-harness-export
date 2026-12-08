@@ -1,5 +1,5 @@
 {
-  "name": "ai-chat-export",
+  "name": "ai-harness-export",
   "version": "0.0.0",
   "description": "Exports prior AI coding chats for the current project as plain, message-only text files (Claude Code today), offline and without LLM calls",
   "keywords": [
@@ -13,20 +13,20 @@
     "window",
     "coding-agent"
   ],
-  "homepage": "https://github.com/bguiz/ai-chat-export#readme",
+  "homepage": "https://github.com/bguiz/ai-harness-export#readme",
   "bugs": {
-    "url": "https://github.com/bguiz/ai-chat-export/issues"
+    "url": "https://github.com/bguiz/ai-harness-export/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bguiz/ai-chat-export.git"
+    "url": "git+https://github.com/bguiz/ai-harness-export.git"
   },
   "license": "GPL-3.0",
   "author": "bguiz",
   "type": "module",
   "main": "cli.js",
   "bin": {
-    "ai-chat-export": "cli.js"
+    "ai-harness-export": "cli.js"
   },
   "files": [
     "cli.js",

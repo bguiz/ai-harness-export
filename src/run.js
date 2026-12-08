@@ -10,7 +10,7 @@ import { write } from './stages/write.js';
 import { confirmYes } from './ui/confirm.js';
 
 /** Where drift reports go (IMPL 6.4). */
-export const REPORT_URL = 'https://github.com/bguiz/ai-chat-export/issues';
+export const REPORT_URL = 'https://github.com/bguiz/ai-harness-export/issues';
 
 /** One line printed after a successful export (PRD 6.3). Never edits .gitignore. */
 export const GITIGNORE_TIP = 'Tip: add .ai-chat/ to your .gitignore; exported chats can contain sensitive text.';

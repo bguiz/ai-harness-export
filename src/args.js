@@ -11,17 +11,17 @@ import { UserError } from './errors.js';
 
 /** One-line usage hint, used on usage errors. */
 export const USAGE = [
-  'Usage: ai-chat-export [--all | --latest] [--include-tools] [--include-thinking]',
-  'Try "ai-chat-export --help" for details.',
+  'Usage: ai-harness-export [--all | --latest] [--include-tools] [--include-thinking]',
+  'Try "ai-harness-export --help" for details.',
 ].join('\n');
 
 /** Full help text printed by --help (stdout). */
-export const HELP = `ai-chat-export: export prior Claude Code chats for this directory as plain text.
+export const HELP = `ai-harness-export: export prior Claude Code chats for this directory as plain text.
 
 Usage:
-  ai-chat-export               pick chats interactively (needs a terminal)
-  ai-chat-export --latest      export the most recent chat, no picker
-  ai-chat-export --all         export every chat, no picker
+  ai-harness-export               pick chats interactively (needs a terminal)
+  ai-harness-export --latest      export the most recent chat, no picker
+  ai-harness-export --all         export every chat, no picker
 
 Options:
   --latest             export only the most recent chat

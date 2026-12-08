@@ -99,3 +99,7 @@ Options (multi-select): (1) output parity with the script, (2) under ~1s on larg
 - Real-data tests are specific to the author's machine: not shipped. `test/real/` is git-ignored; docs/dev.md gives AI-harness prompts to generate them from a contributor's own repos. No personal repo names or paths anywhere in the repo.
 - Picker: only the first user line sits next to the chat row. The last assistant line should appear under the `up/down to navigate` footer if @clack/prompts supports it; otherwise it is dropped ("nevermind").
 - Gitignore: after export, auto-detect whether `.ai-chat/` is already ignored (git); skip if so or if not a git repo. Otherwise, in interactive mode offer Yes/No to add it to `.gitignore`; in non-interactive modes print the one-line tip only, never modify. Supersedes "do not edit .gitignore" in PRD 6.3.
+
+## Round 7: package rename
+- The npm package, `bin` command and all docs now use `ai-harness-export` (the old unscoped `ai-chat-export` is taken on npm). `ai-harness-export` was free on the registry when checked.
+- The GitHub repo was renamed to `bguiz/ai-harness-export`; URLs updated. Unchanged on purpose: the `.ai-chat/` output folder, and the `AI_CHAT_EXPORT_HOME` test env var. Earlier rounds above keep the old name as historical record.

@@ -1,4 +1,4 @@
-# IMPL: ai-chat-export implementation specification
+# IMPL: ai-harness-export implementation specification
 
 Inputs: [PRD.md](PRD.md) (requirements), [Q.md](Q.md) (decision log), [original_script.sh](original_script.sh) (reference behaviour).
 Audience: the engineer(s) building the MVP. Section references like "PRD 6.2" point at PRD.md.
@@ -14,7 +14,7 @@ Revision notes (v2): slices reorganised into parallel waves with file ownership 
 | Runtime deps | **One:** [`@clack/prompts`](https://www.npmjs.com/package/@clack/prompts) for the picker. Pin the exact version installed in S0. | Gives arrow/space/enter multiselect, scrolling (`maxItems`) and cancel handling without hand-rolled raw-mode code. Everything else (semver compare, time formatting, jsonl streaming) is internal. |
 | Dev deps | **Vitest** (pin exact). Run with `vitest run`; `npm test` maps to it. | Test runner, mocking (`vi.mock`), table tests (`it.each`), env-gated suites. |
 | Streaming | `readline.createInterface` over `fs.createReadStream`, `JSON.parse` per line in try/catch. | PRD 7: sessions of 4+ MB observed. |
-| UI streams | Picker is given `output: process.stderr`; exported absolute paths print on **stdout**. | `ai-chat-export --latest` stays pipeable. |
+| UI streams | Picker is given `output: process.stderr`; exported absolute paths print on **stdout**. | `ai-harness-export --latest` stays pipeable. |
 | Exit codes | `0` success or nothing selected; `1` runtime/user error; `2` usage error; cancel in the picker exits `0` with no files written and a "Cancelled." message on stderr. | Scriptable. |
 
 ## 2. Repository layout
@@ -180,7 +180,7 @@ Waves (all slices in a wave can run in parallel):
 Critical path: S0 (1d) -> S1 (2.5d) -> S5 (1d) = 4.5 days elapsed with four people; about 7.5 engineer-days total. With one engineer: S0, S1, S4, S3, S2, S5, S6.
 
 ### S0. Walking skeleton and frozen seams
-User value: `ai-chat-export --latest` and `--all` write text files for real chats.
+User value: `ai-harness-export --latest` and `--all` write text files for real chats.
 Scope:
 - `package.json`: create `cli.js` with shebang and `chmod +x`; add `@clack/prompts` (runtime) and `vitest` (dev), both pinned exact; `scripts.test = "vitest run"`.
 - `src/types.js` with the contracts in 3.1; `run.js` calling the four stages in 3.2; `errors.js` (`UserError`).
@@ -244,7 +244,7 @@ Scope:
 Acceptance: all above green on macOS.
 
 ### S6. Packaging, docs, release (Wave 2)
-User value: `npx ai-chat-export` works cold.
+User value: `npx ai-harness-export` works cold.
 Scope: `package.json` `files` whitelist (`cli.js`, `src`, README, LICENCE), `repository` URL check, `prepublishOnly: npm test`; verify `npm pack` then install the tarball into an empty dir and run it; README (usage, flags, output location and naming, gitignore recommendation, what is filtered, supported Claude Code versions and the drift warning, adapter-contract stub); add `.ai-chat/` to this repo's `.gitignore`; optional macOS CI workflow running `npm test`.
 Acceptance: PRD section 8 criteria demonstrably met (checklist in the PR).
 

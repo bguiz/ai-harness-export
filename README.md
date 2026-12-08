@@ -17,9 +17,9 @@ and to be able to do this completely **offline**, i.e. no need for any LLM infer
 Run from your project directory (Node.js 20.12 or newer):
 
 ```sh
-npx ai-chat-export            # pick chats from a list (interactive)
-npx ai-chat-export --latest   # export the most recent chat
-npx ai-chat-export --all      # export every chat
+npx ai-harness-export            # pick chats from a list (interactive)
+npx ai-harness-export --latest   # export the most recent chat
+npx ai-harness-export --all      # export every chat
 ```
 
 Files go to `.ai-chat/YYYYMMDD-HHMM.txt` in the project directory, named from the chat's first

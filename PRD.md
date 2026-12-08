@@ -1,9 +1,9 @@
-# PRD: ai-chat-export
+# PRD: ai-harness-export
 
 Status: Draft v2 | Owner: Brendan Graetz | Decision log: [Q.md](Q.md)
 
 ## 1. Summary
-`ai-chat-export` is a CLI that exports prior AI coding chats for the current project into clean, message-only text files. A dev can start a fresh chat and paste in the export as a handoff, with no LLM inference, no handoff skill and no compaction. It automates the manual flow in `original_script.sh`.
+`ai-harness-export` is a CLI that exports prior AI coding chats for the current project into clean, message-only text files. A dev can start a fresh chat and paste in the export as a handoff, with no LLM inference, no handoff skill and no compaction. It automates the manual flow in `original_script.sh`.
 
 ## 2. Problem and intent
 - Stale threads have expired prompt caches. Resuming one means paying to "revive" a large context.
@@ -19,7 +19,7 @@ A developer using Claude Code (V2: Codex, Antigravity) on macOS/Linux (any envir
 ## 4. Goals and non-goals
 Goals (MVP)
 - Interactively pick one or more prior Claude Code chats for the current dir and export each to a text file.
-- Zero-config: runs with `npx ai-chat-export`. No `jq`, no network, no LLM.
+- Zero-config: runs with `npx ai-harness-export`. No `jq`, no network, no LLM.
 - Output parity with `original_script.sh` apart from noise filtering and filename.
 - A plugin (adapter) architecture internally so V2 harnesses slot in.
 
@@ -30,7 +30,7 @@ Non-goals (MVP)
 - Performance targets and automated handoff-quality validation (stretch only).
 
 ## 5. User flow (MVP)
-1. Dev `cd`s into a project dir used with Claude Code and runs `ai-chat-export`.
+1. Dev `cd`s into a project dir used with Claude Code and runs `ai-harness-export`.
 2. Tool looks up Claude Code sessions for `$PWD` (see 6.1). If none have real messages: print an error and exit non-zero.
 3. Tool shows a scrolling list of chats, newest first. All chats are listed identically (archived ones included, no special label), most recent at the top.
 4. Up/down moves the cursor. The focused chat shows a summary:
@@ -72,7 +72,7 @@ Flags: `--include-tools` adds tool calls and results. `--include-thinking` adds 
 ### 6.4 CLI
 | Invocation | Behaviour |
 |---|---|
-| `ai-chat-export` | Interactive picker |
+| `ai-harness-export` | Interactive picker |
 | `--all` | Export every listed chat, no picker |
 | `--latest` | Export the most recent chat, no picker |
 | `--include-tools` | See 6.2 |
@@ -98,7 +98,7 @@ Core owns the picker, summaries, naming and writing, and works only with normali
 ## 8. Success criteria
 - Tested against real sessions from the contributor's own projects (generated per contributor, git-ignored; see docs/dev.md): all chats (archived included) are listed in newest-first order, and noise rules leave no `<system-reminder>`/command/task-notification text in output.
 - For the same chat, export text matches `original_script.sh` output except for noise filtering and filename (verified by a fixture test).
-- `npx ai-chat-export` works cold with no setup on macOS/Linux with a current Node LTS.
+- `npx ai-harness-export` works cold with no setup on macOS/Linux with a current Node LTS.
 
 ## 9. V2 (out of scope now)
 - Adapters for Codex and Antigravity; external plugin loading.
