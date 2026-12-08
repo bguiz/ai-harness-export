@@ -45,13 +45,13 @@ Non-goals (MVP)
 
 ### 6.1 Session discovery (Claude Code adapter)
 - Project dir = `$PWD` exactly.
-- Session dir = `~/.claude/projects/<PWD with every "/" replaced by "-">/`, exactly as `original_script.sh` does (`${PWD//\//-}`). Verified for `/Users/bguiz/code/bguiz/dsa`. Paths containing `.` or `_` are unverified; the build includes a spike on a dotted path.
+- Session dir = `~/.claude/projects/<PWD with every "/" replaced by "-">/`, exactly as `original_script.sh` does (`${PWD//\//-}`). Verified on a real project with many chats. Paths containing `.` or `_` are unverified; the build includes a spike on a dotted path.
 - Sessions = `*.jsonl` files in that dir, excluding subagent files in subdirectories.
 - Archived chats: their jsonl files remain under `~/.claude/projects/`, so they are discovered like any other chat. The tool does not read the Claude desktop app's archive flag and shows no archived label.
 - A session is listed only if it has at least one real user/assistant message after filtering. Order by first-message timestamp, newest first.
 
 ### 6.2 Message filtering
-Default output keeps user and assistant `text` content only (as the script does), and also drops synthetic noise. Rules derived from the `dsa` spike (see section 11):
+Default output keeps user and assistant `text` content only (as the script does), and also drops synthetic noise. Rules derived from the real-data spike (see section 11):
 - Entries with `isMeta: true` (system reminders, local-command caveats, image placeholders, peer-session injections).
 - User entries whose `origin.kind` is anything other than `human` (observed: `peer`, `task-notification`). Entries without `origin` are kept unless another rule drops them.
 - String content beginning with `<command-name>`, `<local-command-stdout>`, `<local-command-caveat>`, `<system-reminder>` or `<task-notification`.
@@ -67,7 +67,7 @@ Flags: `--include-tools` adds tool calls and results. `--include-thinking` adds 
 - Timestamp = first message of that chat, in the user's local timezone (not the run time, unlike the script).
 - Format: plain text, each message as `[user]` or `[assistant]`, a newline, the text, and a blank line (same as the script).
 - Filenames are assigned from the full listed session set, not just the selected subset, so names are stable across reruns. If several sessions share the same minute, the earliest (by first-message time, then session id) gets the bare name and the others get a short session-id suffix. Re-exporting a chat therefore always overwrites its own file.
-- After export, print a note suggesting `.ai-chat/` be gitignored (do not edit `.gitignore`).
+- After export, detect whether `.ai-chat/` is already git-ignored (`git check-ignore`). If it is, or the dir is not in a git repo, say nothing. Otherwise: in interactive mode offer a Yes/No prompt to append `.ai-chat/` to `.gitignore`; in non-interactive modes (`--all`, `--latest`) print a one-line tip and never modify `.gitignore`.
 
 ### 6.4 CLI
 | Invocation | Behaviour |
@@ -96,7 +96,7 @@ Core owns the picker, summaries, naming and writing, and works only with normali
 - Clear errors for: no sessions, unreadable dir, unwritable output dir.
 
 ## 8. Success criteria
-- Tested against real sessions in `/Users/bguiz/code/bguiz/dsa/` (see 11): all chats (archived included) are listed in newest-first order, and noise rules leave no `<system-reminder>`/command/task-notification text in output.
+- Tested against real sessions from the contributor's own projects (generated per contributor, git-ignored; see docs/dev.md): all chats (archived included) are listed in newest-first order, and noise rules leave no `<system-reminder>`/command/task-notification text in output.
 - For the same chat, export text matches `original_script.sh` output except for noise filtering and filename (verified by a fixture test).
 - `npx ai-chat-export` works cold with no setup on macOS/Linux with a current Node LTS.
 
@@ -112,7 +112,7 @@ Core owns the picker, summaries, naming and writing, and works only with normali
 ## 11. Spike findings and open questions
 
 Spike findings (2026-12-08)
-- `~/.claude/projects/-Users-bguiz-code-bguiz-dsa/` holds 7 top-level `*.jsonl` (earliest 2026-11-08, latest 2026-11-19). Subagent transcripts and tool results sit in per-session subdirectories and are ignored.
+- A real project's session folder held 7 top-level `*.jsonl` spanning about two weeks. Subagent transcripts and tool results sit in per-session subdirectories and are ignored.
 - Entry types in the jsonl include `user`, `assistant`, `system`, `attachment`, `queue-operation`, `api-request`, `ai-title`, `custom-title`, `relocated`, etc. Only `user`/`assistant` carry messages. Message `content` is a string or an array of blocks (`text`, `thinking`, `tool_use`, `tool_result`).
 - Noise seen in `user` entries: `isMeta` (peer sessions, system reminders, caveats), `origin.kind` of `peer` and `task-notification`, and command/stdout wrappers. Real prompts have `origin.kind: human`.
 
@@ -120,7 +120,7 @@ Decisions from review feedback
 - Timezone abbreviation: `GMT+8` or `SGT` are both acceptable; use whichever `Intl` gives.
 - Platform: macOS/Linux only; macOS-only testing is fine.
 - Archived chats are shown like all others, with no label and no desktop-app lookup.
-- The `dsa` session-count mismatch (1 current + 17 archived expected vs 7 jsonl found locally) is set aside for now.
+- A session-count mismatch between the desktop app and the local session folder was noticed during the spike and is set aside for now.
 
 Open questions
 - Dotted or underscored paths in the directory encoding are unverified.

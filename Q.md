@@ -57,7 +57,7 @@ Two chats can start in the same minute; reruns re-export the same chat.
 - A. Overwrite same-name file; on same-minute collision of different chats append session-id suffix; warn about `.gitignore`
 - B. Always add short session id to name
 - C. Never overwrite; add numeric suffix
-- **Answer:** **A.** Same chat re-export overwrites; different chats colliding in the same minute get a short session-id suffix; print a note to gitignore `.ai-chat/`.
+- **Answer:** **A.** Same chat re-export overwrites; different chats colliding in the same minute get a short session-id suffix; print a note to gitignore `.ai-chat/`. (Superseded in Round 6.)
 
 ## Round 3: display, listing rules, success criteria
 
@@ -77,14 +77,14 @@ Options (multi-select): (1) output parity with the script, (2) under ~1s on larg
 
 ## Round 4: user feedback on open questions (free text)
 - Folder encoding / jsonl format: follow `original_script.sh`; a spike is allowed. Done, see PRD section 11.
-- Noise rules: use `/Users/bguiz/code/bguiz/dsa/` as test source (said to have 1 current session from 21d ago and 17 archived). Both current and archived are shown; archived are labeled. Spike found 7 jsonl and 1 desktop record there; the 17 archived are not reproducible locally (flagged in PRD).
+- Noise rules: use a real project with many chats as the test source. Both current and archived chats are shown; archived are labeled (superseded in Round 5). Real-data tests are generated per contributor and git-ignored (see docs/dev.md).
 - Date format: `GMT+8` or `SGT`, whichever is more expedient.
 - Windows: not needed; macOS/Linux with bash is fine; macOS-only tests OK.
 - `package.json`: fix it. Done.
 
 ## Round 5: archived chats
 - Archived flag is stored by the desktop app, not in the jsonl. Decision: display all chats the same, newest first; no archived label, no desktop-app lookup. Supersedes the Round 4 labeling decision.
-- `dsa` session-count mismatch: skipped for now.
+- A real-project session-count mismatch noted during the spike: skipped.
 
 ## Notes on option mapping
 - Q2: the picker offered `./tmp/` (first-msg timestamp), configurable dir flag, dedicated `./.ai-chat-export/`; user wrote a custom path instead.
@@ -94,3 +94,8 @@ Options (multi-select): (1) output parity with the script, (2) under ~1s on larg
 
 ## Readiness
 ~85% confident after 3 rounds. Remaining assumptions are listed under "Assumptions & open questions" in PRD.md.
+
+## Round 6: real-data tests, picker layout, gitignore prompt
+- Real-data tests are specific to the author's machine: not shipped. `test/real/` is git-ignored; docs/dev.md gives AI-harness prompts to generate them from a contributor's own repos. No personal repo names or paths anywhere in the repo.
+- Picker: only the first user line sits next to the chat row. The last assistant line should appear under the `up/down to navigate` footer if @clack/prompts supports it; otherwise it is dropped ("nevermind").
+- Gitignore: after export, auto-detect whether `.ai-chat/` is already ignored (git); skip if so or if not a git repo. Otherwise, in interactive mode offer Yes/No to add it to `.gitignore`; in non-interactive modes print the one-line tip only, never modify. Supersedes "do not edit .gitignore" in PRD 6.3.
